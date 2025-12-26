@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Note</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 3D Glass Container */
+    .edit-container {
+      width: 420px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow:
+        10px 10px 25px rgba(0, 0, 0, 0.2),
+        -10px -10px 25px rgba(255, 255, 255, 0.3),
+        inset 1px 1px 2px rgba(255, 255, 255, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .edit-container h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Labels */
+    .edit-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Inputs and Textarea */
+    .edit-form input,
+    .edit-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      color: #000;
+      font-size: 15px;
+      box-shadow:
+        inset 4px 4px 6px rgba(0, 0, 0, 0.15),
+        inset -4px -4px 6px rgba(255, 255, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .edit-form input::placeholder,
+    .edit-form textarea::placeholder {
+      color: #333;
+    }
+
+    .edit-form input:focus,
+    .edit-form textarea:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow:
+        0 0 8px rgba(255, 255, 255, 0.7),
+        0 0 15px rgba(102, 166, 255, 0.7);
+    }
+
+    .edit-form textarea {
+      resize: vertical;
+    }
+
+    /* 3D Gradient Button */
+    .edit-form button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow:
+        0 8px 0 #0059c1,
+        0 12px 18px rgba(0, 0, 0, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .edit-form button:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 10px 0 #004aa3,
+        0 16px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .edit-form button:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #004aa3,
+        0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .edit-container {
+        width: 90%;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="edit-container">
+    <h2>✏️ Edit Note</h2>
+
+    <form method="POST" class="edit-form">
+      {% csrf_token %}
+
+      <label>Title</label>
+      <input type="text" name="title" value="{{ note.title }}" required>
+
+      <label>Content</label>
+      <textarea name="content" rows="6" required>{{ note.content }}</textarea>
+
+      <button type="submit">Update Note</button>
+    </form>
+  </div>
+
+</body>
+</html>
